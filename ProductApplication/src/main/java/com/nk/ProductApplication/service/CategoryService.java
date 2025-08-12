@@ -2,15 +2,19 @@ package com.nk.ProductApplication.service;
 
 import com.nk.ProductApplication.dto.CategoryDto;
 import com.nk.ProductApplication.entity.Category;
+import com.nk.ProductApplication.exception.CategoryAlreadyExistException;
 import com.nk.ProductApplication.mapper.CategoryMapper;
 import com.nk.ProductApplication.repository.CategoryRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
-@AllArgsConstructor
+//
+//
+// @AllArgsConstructor
 public class CategoryService {
 
      private CategoryRepository categoryRepository;
@@ -23,6 +27,13 @@ public class CategoryService {
      //create category
     public CategoryDto cerateCategory(CategoryDto categoryDto)
     {
+       Optional<Category> categoryName = categoryRepository.findByName(categoryDto.getName());
+        if(categoryName.isPresent())
+        {
+            throw new CategoryAlreadyExistException("Category "+ categoryDto.getName() +" Already Exist");
+        }
+
+
        Category category= CategoryMapper.toCategoryEntity(categoryDto);
       category = categoryRepository.save(category);
       return  CategoryMapper.toCategoryDto(category);

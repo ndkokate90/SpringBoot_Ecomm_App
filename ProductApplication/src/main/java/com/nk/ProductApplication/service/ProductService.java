@@ -3,6 +3,7 @@ package com.nk.ProductApplication.service;
 import com.nk.ProductApplication.dto.ProductDto;
 import com.nk.ProductApplication.entity.Category;
 import com.nk.ProductApplication.entity.Product;
+import com.nk.ProductApplication.exception.CategoryNotFoundException;
 import com.nk.ProductApplication.mapper.ProductMapper;
 import com.nk.ProductApplication.repository.CategoryRepository;
 import com.nk.ProductApplication.repository.ProductRepository;
@@ -27,7 +28,7 @@ public class ProductService {
        name, description, price, categoryId
        * */
       Category category = categoryRepository.findById(productDto.getCategoryId())
-                .orElseThrow(()->new RuntimeException("Category Not found"));
+                .orElseThrow(()->new CategoryNotFoundException("Category id "+ productDto.getCategoryId() +" Not found"));
 
         //Dto to Entity
        Product product = ProductMapper.toProductEntity(productDto,category);
